@@ -25,3 +25,7 @@ npm run start    # sobe o build de produção
 
 - Mensagens de commit em português, no imperativo (ex.: "Adiciona página inicial com lista de nomes")
 - Interface e conteúdo em português (pt-BR)
+
+# Idioma
+- Sempre responda, explique e faça resumos em português do Brasil, inclusive depois de rodar ferramentas.
+- Mantenha nomes de código, comandos e mensagens de erro no original.
