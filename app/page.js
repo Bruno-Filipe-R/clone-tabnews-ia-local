@@ -1,12 +1,17 @@
 import Confetti from "./confetti";
 
 const TABNEWS_URL = "https://www.tabnews.com.br";
+const REVALIDATE_SECONDS = 60;
+const FETCH_TIMEOUT_MS = 5000;
 
 async function getTotalContents() {
   try {
     const response = await fetch(
       `${TABNEWS_URL}/api/v1/contents?strategy=new&per_page=1`,
-      { cache: "no-store" },
+      {
+        next: { revalidate: REVALIDATE_SECONDS },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      },
     );
 
     if (!response.ok) return null;
