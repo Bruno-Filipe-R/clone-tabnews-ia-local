@@ -26,6 +26,28 @@ npm run start    # sobe o build de produção
 - Mensagens de commit em português, no imperativo (ex.: "Adiciona página inicial com lista de nomes")
 - Interface e conteúdo em português (pt-BR)
 
+## Skills
+
+As skills de agentes ficam versionadas **somente** em `.agents/skills/` (registradas em `skills-lock.json`). O Claude Code lê skills de `.claude/skills/`, que está no `.gitignore` e deve ser um atalho local para `.agents/skills/`, nunca uma cópia versionada.
+
+Depois de clonar o repositório, crie o atalho a partir da raiz do projeto.
+
+Windows (PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force .claude\skills | Out-Null
+New-Item -ItemType Junction -Path .claude\skills\vercel-react-best-practices -Target (Resolve-Path .agents\skills\vercel-react-best-practices)
+```
+
+macOS/Linux:
+
+```bash
+mkdir -p .claude/skills
+ln -s ../../.agents/skills/vercel-react-best-practices .claude/skills/vercel-react-best-practices
+```
+
+Ao adicionar uma skill nova, coloque-a em `.agents/skills/` e crie o atalho correspondente em `.claude/skills/` da mesma forma.
+
 # Idioma
 - Sempre responda, explique e faça resumos em português do Brasil, inclusive depois de rodar ferramentas.
 - Mantenha nomes de código, comandos e mensagens de erro no original.
