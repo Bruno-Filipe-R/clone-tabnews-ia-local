@@ -1,4 +1,6 @@
 node_modules
 .next
-
 next-env.d.ts
+
+# Atalho (junction) local para .agents/skills; a cópia versionada fica em .agents/
+.claude/skills/
