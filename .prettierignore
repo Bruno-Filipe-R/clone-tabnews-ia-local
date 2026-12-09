@@ -1,0 +1,5 @@
+# Skills de terceiros (instaladas e registradas em skills-lock.json)
+.agents/skills/
+skills-lock.json
+
+package-lock.json
