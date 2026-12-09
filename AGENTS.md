@@ -49,5 +49,6 @@ ln -s ../../.agents/skills/vercel-react-best-practices .claude/skills/vercel-rea
 Ao adicionar uma skill nova, coloque-a em `.agents/skills/` e crie o atalho correspondente em `.claude/skills/` da mesma forma.
 
 # Idioma
+
 - Sempre responda, explique e faça resumos em português do Brasil, inclusive depois de rodar ferramentas.
 - Mantenha nomes de código, comandos e mensagens de erro no original.
