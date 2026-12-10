@@ -19,7 +19,16 @@ npm install      # instala dependências
 npm run dev      # servidor de desenvolvimento (next dev)
 npm run build    # build de produção
 npm run start    # sobe o build de produção
+npm run services:up    # sobe o Postgres 19.0 local no Docker (infra/compose.yaml)
+npm run services:stop  # para o container sem apagá-lo
+npm run services:down  # remove o container (os dados ficam no volume postgres-data)
 ```
+
+## Banco de dados local
+
+- PostgreSQL 19.0 (`postgres:19.0-alpine`) rodando via Docker Compose, definido em `infra/compose.yaml`.
+- Credenciais de desenvolvimento em `.env.development` (só para uso local, não são segredos de produção).
+- Exige Docker (Docker Desktop no Windows).
 
 ## Convenções
 
