@@ -30,6 +30,12 @@ npm run services:down  # remove o container (os dados ficam no volume postgres-d
 - Credenciais de desenvolvimento em `.env.development` (só para uso local, não são segredos de produção).
 - Exige Docker (Docker Desktop no Windows).
 
+## Testes
+
+- **Toda rota precisa de um teste E2E.** Isso vale para páginas e para rotas de API (`app/api/...`). O teste acessa o servidor de verdade via HTTP e, quando a rota usa o banco, o Postgres de verdade. Não use mocks de servidor nem de banco.
+- Os testes ficam em `tests/`, espelhando o caminho da rota (ex.: `tests/api/v1/status/get.test.js` para `GET /api/v1/status`).
+- `npm test` sobe o Postgres (`services:up`), faz o build e roda o Vitest. O `tests/global-setup.js` carrega o `.env.development` e inicia o `next start`; os testes pegam a URL com `inject("baseUrl")`.
+
 ## Convenções
 
 - Mensagens de commit em português, no imperativo (ex.: "Adiciona página inicial com lista de nomes")
