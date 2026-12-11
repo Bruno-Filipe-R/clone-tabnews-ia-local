@@ -4,3 +4,6 @@ next-env.d.ts
 
 # Atalho (junction) local para .agents/skills; a cópia versionada fica em .agents/
 .claude/skills/
+
+# Overrides locais de ambiente (podem conter segredos reais)
+.env*.local

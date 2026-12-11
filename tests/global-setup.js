@@ -28,6 +28,9 @@ async function waitForServer(server) {
 }
 
 export default async function setup({ provide }) {
+  // O `next start` só carrega `.env.production`; os testes usam o banco local.
+  process.loadEnvFile(".env.development");
+
   const server = spawn(process.execPath, [NEXT_BIN, "start", "-p", PORT], {
     stdio: ["ignore", "inherit", "inherit"],
   });
